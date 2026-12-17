@@ -1,0 +1,350 @@
+/* -------------------------------------------------------------
+   Water Purity Tracker - Glassmorphism UI Effects (glassmorphism.css)
+   Includes Glass Cards, High Contrast Typography, Scroll Animations, Architecture Nodes
+   ------------------------------------------------------------- */
+
+/* Glass Card Component - High Contrast Surface */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(2, 132, 199, 0.2);
+  transform: translateY(-2px);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+}
+
+/* Card Headings & Descriptions Typography */
+.glass-card h1,
+.glass-card h2,
+.glass-card h3,
+.glass-card h4,
+.glass-card h5,
+.glass-card h6 {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.glass-card p,
+.glass-card .card-description,
+.card-description {
+  color: var(--text-muted);
+  font-size: 1rem; /* 16px */
+  line-height: 1.8;
+  font-weight: 450;
+  margin-top: 0.5rem;
+}
+
+.text-light-muted,
+.glass-card ul,
+.glass-card ol {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Stat Cards (Dashboard) */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.stat-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.stat-icon-wrapper.blue {
+  background: rgba(2, 132, 199, 0.2);
+  color: var(--color-ocean-light);
+  border: 1px solid rgba(2, 132, 199, 0.4);
+}
+
+.stat-icon-wrapper.cyan {
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--color-cyan-glow);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+}
+
+.stat-icon-wrapper.green {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--color-safe);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.stat-icon-wrapper.red {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-danger);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.stat-icon-wrapper.orange {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.2;
+}
+
+.stat-trend {
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stat-trend.positive { color: var(--color-safe); }
+.stat-trend.negative { color: var(--color-danger); }
+
+/* Circular Purity Meter */
+.circular-score-wrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+}
+
+.circular-score-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circular-bg-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 10;
+}
+
+.circular-score-bar {
+  fill: none;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  stroke-linecap: round;
+  stroke-width: 10;
+  transition: stroke-dashoffset 1.5s ease-in-out;
+}
+
+.circular-score-bar.safe {
+  stroke: url(#scoreGradSafe);
+}
+
+.circular-score-bar.warning {
+  stroke: url(#scoreGradWarning);
+}
+
+.circular-score-bar.unsafe {
+  stroke: url(#scoreGradUnsafe);
+}
+
+.score-center-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* Glass Inputs & Form Control */
+.glass-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+body.light-theme .glass-input {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+}
+
+.glass-input:focus {
+  border-color: var(--color-aqua);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+.glass-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+}
+
+body.light-theme .glass-select {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+}
+
+.glass-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+/* AI Recommendation Card */
+.ai-recommendation-card {
+  border-left: 4px solid var(--color-cyan-glow);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(15, 23, 42, 0.75));
+}
+
+body.light-theme .ai-recommendation-card {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(241, 245, 249, 0.9));
+}
+
+.priority-chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.priority-chip.high {
+  background: var(--color-danger-glow);
+  color: #f87171;
+}
+
+.priority-chip.medium {
+  background: var(--color-warning-glow);
+  color: #fbbf24;
+}
+
+.priority-chip.low {
+  background: var(--color-safe-glow);
+  color: #34d399;
+}
+
+/* Smooth Scroll Section Animations */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Architecture Node Styling */
+.min-w-250 { min-width: 250px; }
+.min-w-300 { min-width: 300px; }
+.min-w-350 { min-width: 350px; }
+
+.bg-gradient-cyan {
+  background: linear-gradient(135deg, #0284c7, #06b6d4) !important;
+}
+
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #1e3a8a, #0284c7) !important;
+}
+
+.arch-node-box {
+  transition: all 0.3s ease;
+}
+
+.arch-node-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3) !important;
+}
+
+.arch-connector-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.animate-bounce {
+  animation: bounceSlow 1.8s infinite ease-in-out;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #38bdf8, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .text-gradient {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

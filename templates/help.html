@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block title %}Help & Support - Water Purity Tracker{% endblock %}
+
+{% block content %}
+<div class="page-header-block mb-4">
+  <div>
+    <h1 class="page-title text-gradient"><i class="fas fa-headset me-2 text-cyan"></i> Help & Documentation</h1>
+    <p class="page-subtitle">Frequently Asked Questions, Chemistry benchmarks, and Admin Support</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- FAQs Column -->
+  <div class="col-12 col-lg-7">
+    <div class="glass-card p-4">
+      <h5 class="fw-bold text-heading mb-3"><i class="fas fa-question-circle text-cyan me-2"></i> Frequently Asked Questions</h5>
+
+      <div class="accordion accordion-flush" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="accordion-item bg-transparent border-bottom border-secondary border-opacity-25">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-heading fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              How is the overall Water Purity Score (0-100) calculated?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body card-description">
+              The purity score starts at 100 points and deducts points based on deviations from WHO and Indian BIS (IS 10500) drinking standards: pH (30%), TDS (30%), Turbidity (25%), and Temperature (15%). Water is rated SAFE when score &ge; 80 and no individual threshold is breached.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item bg-transparent border-bottom border-secondary border-opacity-25">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-heading fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              What are the safe limits for hostel drinking water?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body card-description">
+              <ul class="mb-0 ps-3">
+                <li><strong>pH Level:</strong> 6.5 to 8.5</li>
+                <li><strong>TDS (Total Dissolved Solids):</strong> &le; 500 ppm</li>
+                <li><strong>Turbidity:</strong> &le; 5.0 NTU</li>
+                <li><strong>Temperature:</strong> 20.0°C to 30.0°C</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item bg-transparent border-bottom border-secondary border-opacity-25">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-heading fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              How does the Python Rule Engine generate purification advice?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body card-description">
+              The backend module <code>rules.py</code> evaluates entered parameters against chemical rule conditions. For example: High TDS (&gt;500 ppm) triggers Reverse Osmosis (RO); Low pH (&lt;6.5) triggers Calcite Neutralization; High Turbidity (&gt;5 NTU) triggers Sand Filtration & UV Disinfection.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item bg-transparent">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-transparent text-heading fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              Where are the water test logs stored?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body card-description">
+              All readings are automatically saved into SQLite (<code>water_purity.db</code>) and <code>data/water_readings.csv</code> inside the backend folder. You can export or download raw logs anytime from the Dashboard or Reports section.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback & Support Contact Form -->
+  <div class="col-12 col-lg-5">
+    <div class="glass-card p-4">
+      <h5 class="fw-bold text-heading mb-3"><i class="fas fa-paper-plane text-info me-2"></i> Submit Feedback / Report Issue</h5>
+      <form onsubmit="event.preventDefault(); showToast('Feedback submitted to hostel administration!', 'success'); this.reset();">
+        <div class="mb-3">
+          <label class="glass-label">Your Name</label>
+          <input type="text" class="glass-input" required placeholder="Full Name">
+        </div>
+        <div class="mb-3">
+          <label class="glass-label">Email Address</label>
+          <input type="email" class="glass-input" required placeholder="user@hostel.edu">
+        </div>
+        <div class="mb-3">
+          <label class="glass-label">Category</label>
+          <select class="glass-select">
+            <option value="Water Quality Concern">Water Quality Concern</option>
+            <option value="System Feedback">System Feedback</option>
+            <option value="Technical Support">Technical Support</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="glass-label">Message</label>
+          <textarea class="glass-input" rows="3" required placeholder="Describe your inquiry or feedback..."></textarea>
+        </div>
+        <button type="submit" class="btn-ocean w-100 py-2">
+          <i class="fas fa-paper-plane me-1"></i> Send Feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

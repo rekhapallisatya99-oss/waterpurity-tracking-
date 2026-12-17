@@ -1,0 +1,160 @@
+{% extends "layout.html" %}
+
+{% block title %}System Architecture - Water Purity Tracker for Hostel{% endblock %}
+
+{% block content %}
+<div class="page-header-block mb-4">
+  <div>
+    <h1 class="page-title text-gradient"><i class="fas fa-diagram-project me-2 text-cyan"></i> Project System Architecture</h1>
+    <p class="page-subtitle">Visual Data Flow Pipeline, Layered Modular Design & Component Diagnostics</p>
+  </div>
+</div>
+
+<!-- Architecture Flow Diagram Card -->
+<div class="glass-card p-4 mb-4">
+  <h4 class="fw-bold text-heading mb-3"><i class="fas fa-network-wired text-info me-2"></i> End-to-End System Flow Diagram</h4>
+  <p class="card-description mb-4">Interactive data flow diagram depicting request lifecycle from User Interface through Flask REST controllers to Rule Engine evaluation, Database storage, and Alert dispatch.</p>
+
+  <div class="architecture-diagram-container p-4 bg-dark bg-opacity-50 rounded-4 border border-cyan border-opacity-25">
+    <div class="d-flex flex-column align-items-center gap-4">
+      
+      <!-- Node 1: User / Client -->
+      <div class="arch-node-box bg-gradient-cyan text-white p-3 rounded-3 shadow text-center min-w-250">
+        <i class="fas fa-user-gear fs-2 mb-2"></i>
+        <div class="fw-bold">USER / HOSTEL LAB STAFF</div>
+        <div class="extra-small opacity-90">Browser Interface & Mobile Web</div>
+      </div>
+
+      <div class="arch-connector-line"><i class="fas fa-arrow-down text-cyan fs-4 animate-bounce"></i></div>
+
+      <!-- Node 2: Modern Responsive Frontend -->
+      <div class="arch-node-box bg-dark border border-cyan text-white p-3 rounded-3 shadow text-center min-w-300">
+        <i class="fas fa-desktop fs-2 text-cyan mb-2"></i>
+        <div class="fw-bold text-cyan">Modern Responsive Frontend</div>
+        <div class="extra-small text-light-muted">HTML5 + CSS3 Glassmorphism + Bootstrap 5 + JavaScript ES6</div>
+      </div>
+
+      <div class="arch-connector-line"><span class="badge bg-cyan text-dark px-3 py-1 fw-bold">Fetch API / REST JSON</span></div>
+      <div class="arch-connector-line"><i class="fas fa-arrow-down text-cyan fs-4 animate-bounce"></i></div>
+
+      <!-- Node 3: Flask Backend Controller -->
+      <div class="arch-node-box bg-gradient-blue text-white p-3 rounded-3 shadow text-center min-w-350">
+        <i class="fas fa-server fs-2 mb-2"></i>
+        <div class="fw-bold">Flask Backend Microservice (app.py)</div>
+        <div class="extra-small opacity-90">REST Routing, Input Sanitization & Session Management</div>
+      </div>
+
+      <div class="arch-connector-line"><i class="fas fa-arrow-down text-cyan fs-4 animate-bounce"></i></div>
+
+      <!-- Node 4: Processing Tier Grid -->
+      <div class="row g-3 w-100 justify-content-center">
+        <div class="col-12 col-md-4">
+          <div class="arch-node-box bg-dark border border-warning text-white p-3 rounded-3 shadow text-center">
+            <i class="fas fa-brain fs-2 text-warning mb-2"></i>
+            <div class="fw-bold text-warning">AI Rule Engine (rules.py)</div>
+            <div class="extra-small text-light-muted">WHO/BIS Chemistry Rules & Chemical Reasoning</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="arch-node-box bg-dark border border-danger text-white p-3 rounded-3 shadow text-center">
+            <i class="fas fa-database fs-2 text-danger mb-2"></i>
+            <div class="fw-bold text-danger">SQLite Database & CSV</div>
+            <div class="extra-small text-light-muted">water_purity.db & water_readings.csv</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="arch-node-box bg-dark border border-success text-white p-3 rounded-3 shadow text-center">
+            <i class="fas fa-file-invoice fs-2 text-success mb-2"></i>
+            <div class="fw-bold text-success">Report Generator</div>
+            <div class="extra-small text-light-muted">PDF / Excel / CSV Exporter Engine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-connector-line"><i class="fas fa-arrow-down text-cyan fs-4 animate-bounce"></i></div>
+
+      <!-- Node 5: Calculation & Diagnostic Layer -->
+      <div class="arch-node-box bg-dark border border-primary text-white p-3 rounded-3 shadow text-center min-w-350">
+        <i class="fas fa-calculator fs-2 text-primary mb-2"></i>
+        <div class="fw-bold text-primary">Water Analysis & Purity Score Logic</div>
+        <div class="extra-small text-light-muted">Weighted Score (0-100), Status Evaluation & Chemical Diagnosis</div>
+      </div>
+
+      <div class="arch-connector-line"><i class="fas fa-arrow-down text-cyan fs-4 animate-bounce"></i></div>
+
+      <!-- Node 6: Output & Action Layer -->
+      <div class="row g-3 w-100 justify-content-center">
+        <div class="col-12 col-md-6">
+          <div class="arch-node-box bg-success bg-opacity-20 border border-success text-white p-3 rounded-3 shadow text-center">
+            <i class="fas fa-chart-pie fs-2 text-success mb-2"></i>
+            <div class="fw-bold text-success">Interactive Dashboard Analytics</div>
+            <div class="extra-small text-light-muted">Real-time Graphs, Gauges & Tank Status Cards</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="arch-node-box bg-danger bg-opacity-20 border border-danger text-white p-3 rounded-3 shadow text-center">
+            <i class="fas fa-bell fs-2 text-danger mb-2"></i>
+            <div class="fw-bold text-danger">Recommendations & Unsafe Alerts</div>
+            <div class="extra-small text-light-muted">Automatic Severity Dispatch & Purification Guidelines</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Component Deep-Dive Cards -->
+<div class="row g-4">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-cyan mb-2"><i class="fas fa-laptop-code"></i></div>
+      <h5 class="fw-bold text-heading mb-2">1. Modern Responsive Frontend</h5>
+      <p class="card-description mb-0">Built with HTML5, CSS3 Glassmorphism, Bootstrap 5, and vanilla JavaScript. Provides non-blocking AJAX form submissions, responsive layouts, theme switching, and interactive Chart.js visualizations.</p>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-primary mb-2"><i class="fas fa-server"></i></div>
+      <h5 class="fw-bold text-heading mb-2">2. Flask REST Backend</h5>
+      <p class="card-description mb-0">Serves view routes and JSON API endpoints (`/api/water-test`, `/api/analyze`, `/api/reports/download`). Validates numerical parameter constraints, handles session security, and orchestrates data flow.</p>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-warning mb-2"><i class="fas fa-brain"></i></div>
+      <h5 class="fw-bold text-heading mb-2">3. AI Rule Engine</h5>
+      <p class="card-description mb-0">Evaluates pH, TDS, Turbidity, and Temperature against WHO and BIS IS 10500 standards. Computes chemical explanations, treatment recommendations, severity ratings, and 30-day maintenance predictions.</p>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-danger mb-2"><i class="fas fa-database"></i></div>
+      <h5 class="fw-bold text-heading mb-2">4. Database & CSV Layer</h5>
+      <p class="card-description mb-0">Dual-storage architecture using SQLite (`water_purity.db`) for indexed relation storage (`users`, `water_tests`, `alerts`) and `water_readings.csv` for portable export compatibility.</p>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-success mb-2"><i class="fas fa-file-invoice"></i></div>
+      <h5 class="fw-bold text-heading mb-2">5. Report & Export Generator</h5>
+      <p class="card-description mb-0">Aggregates water quality metrics over Daily, Weekly, Monthly, and Annual periods. Exports formatted PDF, Excel (XLSX), and CSV audit documentation.</p>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <div class="fs-2 text-info mb-2"><i class="fas fa-bell"></i></div>
+      <h5 class="fw-bold text-heading mb-2">6. Real-Time Alert Dispatcher</h5>
+      <p class="card-description mb-0">Automatically triggers high-priority alerts whenever water parameters breach safe thresholds (e.g. TDS &gt; 500 ppm or Turbidity &gt; 5.0 NTU), updating the system notification badge instantly.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

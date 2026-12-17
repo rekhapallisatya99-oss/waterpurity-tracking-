@@ -1,0 +1,279 @@
+{% extends "layout.html" %}
+
+{% block title %}Executive Dashboard - Water Purity Tracker for Hostel{% endblock %}
+
+{% block content %}
+<!-- Page Header Block -->
+<div class="page-header-block mb-4">
+  <div>
+    <h1 class="page-title text-gradient">Executive Dashboard</h1>
+    <p class="page-subtitle">Real-Time Hostel Water Quality Monitoring & Operational SaaS Analytics</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('water_test_page') }}" class="btn-ocean">
+      <i class="fas fa-plus-circle"></i> Add Water Test
+    </a>
+    <a href="{{ url_for('api_export_csv') }}" class="btn-glass">
+      <i class="fas fa-file-csv text-success"></i> Export CSV
+    </a>
+    <a href="{{ url_for('reports_page') }}" class="btn-glass">
+      <i class="fas fa-file-pdf text-danger"></i> Generate Report
+    </a>
+  </div>
+</div>
+
+<!-- 1. TOP FIXED DASHBOARD AREA (Core Metrics Grid) -->
+<div class="row g-3 mb-4">
+  <!-- Card 1: Overall Water Status -->
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="glass-card stat-card h-100">
+      <div class="stat-icon-wrapper {% if summary.overall_status == 'SAFE' %}green{% elif summary.overall_status == 'WARNING' %}orange{% else %}red{% endif %}">
+        <i class="fas {% if summary.overall_status == 'SAFE' %}fa-shield-halved{% else %}fa-triangle-exclamation{% endif %}"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Overall Water Status</span>
+        <span class="stat-value">{{ summary.overall_status }}</span>
+        <span class="stat-trend positive">
+          <i class="fas fa-check-circle"></i> {{ summary.safe_percentage }}% Pass Rate
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Tests Conducted Today -->
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="glass-card stat-card h-100">
+      <div class="stat-icon-wrapper cyan">
+        <i class="fas fa-flask"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Tests Logged</span>
+        <span class="stat-value">{{ summary.total_tests }}</span>
+        <span class="stat-trend positive">
+          <i class="fas fa-clock"></i> Updated: {{ summary.last_updated }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Unsafe Alerts -->
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="glass-card stat-card h-100">
+      <div class="stat-icon-wrapper red">
+        <i class="fas fa-bell"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Unsafe Alerts</span>
+        <span class="stat-value">{{ summary.unsafe_count }}</span>
+        <span class="stat-trend negative">
+          <i class="fas fa-circle-exclamation"></i> Immediate Isolation
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Total Water Tanks -->
+  <div class="col-12 col-sm-6 col-xl-3">
+    <div class="glass-card stat-card h-100">
+      <div class="stat-icon-wrapper blue">
+        <i class="fas fa-faucet-drip"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Total Water Tanks</span>
+        <span class="stat-value">12 Tanks</span>
+        <span class="stat-trend">
+          <i class="fas fa-building"></i> 4 Hostel Blocks
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Parameter Overview Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="glass-card p-3 d-flex align-items-center justify-content-between h-100">
+      <div>
+        <div class="text-muted small">Avg Purity Score</div>
+        <div class="fs-3 fw-bold text-heading">{{ summary.avg_score }}<small class="fs-6 text-muted">/100</small></div>
+      </div>
+      <i class="fas fa-gauge-high fs-2 text-cyan opacity-50"></i>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="glass-card p-3 d-flex align-items-center justify-content-between h-100">
+      <div>
+        <div class="text-muted small">Avg pH Baseline</div>
+        <div class="fs-3 fw-bold text-heading">{{ summary.avg_ph }}</div>
+      </div>
+      <i class="fas fa-vial fs-2 text-info opacity-50"></i>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="glass-card p-3 d-flex align-items-center justify-content-between h-100">
+      <div>
+        <div class="text-muted small">Avg TDS</div>
+        <div class="fs-3 fw-bold text-heading">{{ summary.avg_tds }} <small class="fs-6 text-muted">ppm</small></div>
+      </div>
+      <i class="fas fa-filter fs-2 text-warning opacity-50"></i>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="glass-card p-3 d-flex align-items-center justify-content-between h-100">
+      <div>
+        <div class="text-muted small">AI Prediction Status</div>
+        <div class="fs-6 fw-semibold text-success"><i class="fas fa-robot me-1"></i> Active Risk Model</div>
+      </div>
+      <i class="fas fa-brain fs-2 text-success opacity-50"></i>
+    </div>
+  </div>
+</div>
+
+<!-- 2. ANALYTICS AREA (Charts & Parameter Comparisons) -->
+<div class="row g-4 mb-4">
+  <!-- 7-Day Purity Trend Line Chart -->
+  <div class="col-12 col-lg-8">
+    <div class="glass-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0 text-heading"><i class="fas fa-chart-area me-2 text-info"></i> 7-Day Purity Score Trend</h5>
+        <span class="badge bg-info bg-opacity-20 text-info">Real-time Telemetry</span>
+      </div>
+      <div style="height: 280px; position: relative;">
+        <canvas id="dailyTrendChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quality Compliance Donut Chart -->
+  <div class="col-12 col-lg-4">
+    <div class="glass-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0 text-heading"><i class="fas fa-pie-chart me-2 text-success"></i> Compliance Share</h5>
+      </div>
+      <div style="height: 220px; position: relative;">
+        <canvas id="safeUnsafePieChart"></canvas>
+      </div>
+      <div class="text-center mt-2">
+        <a href="{{ url_for('ai_suggestions_page') }}" class="btn btn-sm btn-outline-cyan w-100">
+          <i class="fas fa-robot me-1"></i> View Purification Advice
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Parameter Comparison Across Hostel Blocks Bar Chart -->
+<div class="row g-4 mb-4">
+  <div class="col-12">
+    <div class="glass-card">
+      <h5 class="fw-bold mb-3 text-heading"><i class="fas fa-chart-column me-2 text-cyan"></i> Tests by Hostel Block & Parameter Overview</h5>
+      <div style="height: 280px; position: relative;">
+        <canvas id="parameterComparisonChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. MONITORING AREA (Recent Water Tests & Active Alerts / Recommendations) -->
+<div class="row g-4 mb-4">
+  <!-- Recent Water Tests Logs Table -->
+  <div class="col-12 col-lg-8">
+    <div class="glass-card p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h5 class="fw-bold mb-0 text-heading"><i class="fas fa-table-list me-2 text-primary"></i> Recent Water Tests</h5>
+          <p class="text-muted small mb-0">Live monitoring logs saved to SQLite & CSV</p>
+        </div>
+        <a href="{{ url_for('history_page') }}" class="btn-glass btn-sm">Full History &rarr;</a>
+      </div>
+
+      <div class="glass-table-container">
+        <table class="glass-table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Hostel Block</th>
+              <th>Tank</th>
+              <th>pH</th>
+              <th>TDS</th>
+              <th>Turbidity</th>
+              <th>Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent_readings[:6] %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ r.Date }}</div>
+                <div class="text-muted extra-small">{{ r.Time }}</div>
+              </td>
+              <td>{{ r['Hostel Block'] }}</td>
+              <td>{{ r.Tank }}</td>
+              <td><span class="fw-semibold {% if r.pH < 6.5 or r.pH > 8.5 %}text-warning{% endif %}">{{ r.pH }}</span></td>
+              <td><span class="fw-semibold {% if r.TDS > 500 %}text-danger{% endif %}">{{ r.TDS }}</span></td>
+              <td>{{ r.Turbidity }}</td>
+              <td><span class="fw-bold">{{ r['Purity Score'] }}</span></td>
+              <td>
+                <span class="status-badge {% if r.Status == 'SAFE' %}safe{% elif r.Status == 'WARNING' %}warning{% else %}unsafe{% endif %}">
+                  {{ r.Status }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active AI Recommendations & Recent Alerts Card -->
+  <div class="col-12 col-lg-4">
+    <div class="glass-card p-4 h-100">
+      <h5 class="fw-bold mb-3 text-heading"><i class="fas fa-bell text-danger me-2"></i> Active Alerts & AI Actions</h5>
+      
+      {% if summary.latest_reading %}
+      <div class="p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary border-opacity-25 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="fw-bold text-heading small">Latest Sampling</span>
+          <span class="status-badge {% if summary.latest_reading.Status == 'SAFE' %}safe{% else %}unsafe{% endif %}">{{ summary.latest_reading.Status }}</span>
+        </div>
+        <div class="small text-muted mb-1">Location: {{ summary.latest_reading['Hostel Block'] }} ({{ summary.latest_reading.Tank }})</div>
+        <div class="extra-small text-cyan"><i class="fas fa-robot me-1"></i> {{ summary.latest_reading.Recommendation }}</div>
+      </div>
+      {% endif %}
+
+      <div class="d-flex flex-column gap-2 mb-3">
+        <div class="p-2 rounded-2 bg-danger bg-opacity-10 border border-danger border-opacity-25 d-flex justify-content-between align-items-center">
+          <span class="small text-heading"><i class="fas fa-triangle-exclamation text-danger me-1"></i> Critical TDS Alert</span>
+          <span class="badge bg-danger">High</span>
+        </div>
+        <div class="p-2 rounded-2 bg-warning bg-opacity-10 border border-warning border-opacity-25 d-flex justify-content-between align-items-center">
+          <span class="small text-heading"><i class="fas fa-triangle-exclamation text-warning me-1"></i> Acidic pH Spike</span>
+          <span class="badge bg-warning text-dark">Medium</span>
+        </div>
+      </div>
+
+      <a href="{{ url_for('alerts_page') }}" class="btn btn-sm btn-outline-cyan w-100">
+        <i class="fas fa-shield-halved me-1"></i> Manage All System Alerts
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================= -->
+<!-- CLEAN DASHBOARD END & PROJECT SHOWCASE TRANSITION -->
+<!-- ================================================================= -->
+<div class="glass-card p-5 text-center mt-5 mb-3 border-cyan border-opacity-30">
+  <div class="max-w-700 mx-auto">
+    <div class="fs-1 text-cyan mb-2"><i class="fas fa-graduation-cap"></i></div>
+    <h3 class="fw-bold text-heading mb-2">Want to Explore Project Architecture & Academic Details?</h3>
+    <p class="card-description mb-4">
+      The dashboard above focuses exclusively on real-time water quality monitoring. For detailed System Architecture, 8 Engineering Subjects, Viva Q&A, and Team Credentials, view our complete project showcase.
+    </p>
+    <a href="{{ url_for('about_page') }}" class="btn-ocean py-3 px-5 fs-6 shadow">
+      Know More About Our Project &rarr;
+    </a>
+  </div>
+</div>
+{% endblock %}

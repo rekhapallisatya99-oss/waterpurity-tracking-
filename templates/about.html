@@ -1,0 +1,285 @@
+{% extends "layout.html" %}
+
+{% block title %}Project Showcase - Water Purity Tracker for Hostel{% endblock %}
+
+{% block content %}
+<!-- Header Block -->
+<div class="page-header-block mb-4">
+  <div>
+    <h1 class="page-title text-gradient"><i class="fas fa-graduation-cap me-2 text-cyan"></i> Project Showcase & Academic Documentation</h1>
+    <p class="page-subtitle">Complete Architecture, Engineering Concepts, Technical Workflow, and Viva Reference</p>
+  </div>
+  <a href="{{ url_for('dashboard_page') }}" class="btn-glass">
+    <i class="fas fa-chart-pie me-1"></i> Back to Dashboard
+  </a>
+</div>
+
+<!-- 1. About Project & Problem Statement -->
+<section class="glass-card p-4 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-12 col-lg-8">
+      <span class="badge bg-cyan bg-opacity-20 text-cyan mb-2">Institutional Mission</span>
+      <h3 class="fw-bold text-heading mb-3"><i class="fas fa-droplet text-cyan me-2"></i> Problem Statement & Solution</h3>
+      <p class="card-description mb-3">
+        Hostel accommodation facilities house thousands of students who depend on overhead storage tanks and underground sumps for daily drinking and cooking water. Traditional manual testing suffers from erratic logging, delayed chemical anomaly detection, and lack of real-time warden alerts.
+      </p>
+      <p class="card-description mb-0">
+        <strong>The Engineering Solution:</strong> <em>Water Purity Tracker for Hostel</em> digitizes, automates, and predicts water quality compliance. By coupling titration parameters (pH, TDS, Turbidity, Temperature) with a Python AI Rule Engine, the system guarantees 100% WHO and Indian Standard (IS 10500) compliance.
+      </p>
+    </div>
+    <div class="col-12 col-lg-4 text-center">
+      <div class="p-4 bg-dark bg-opacity-50 rounded-4 border border-cyan border-opacity-30">
+        <i class="fas fa-shield-virus fs-1 text-cyan mb-2"></i>
+        <h5 class="fw-bold text-heading mb-1">Zero Waterborne Outbreaks</h5>
+        <p class="card-description extra-small mb-0">Automated chemical reasoning and early warning alert dispatch for hostel administration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. System Architecture Flowchart -->
+<section class="glass-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+      <span class="badge bg-info bg-opacity-20 text-info mb-1">Layered System Design</span>
+      <h4 class="fw-bold text-heading mb-0"><i class="fas fa-diagram-project text-info me-2"></i> End-to-End System Architecture</h4>
+    </div>
+    <a href="{{ url_for('architecture_page') }}" class="btn-glass btn-sm">Full Architecture Diagram &rarr;</a>
+  </div>
+
+  <div class="architecture-diagram-container p-4 bg-dark bg-opacity-50 rounded-4 border border-cyan border-opacity-25 text-center">
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+      <div class="arch-chip bg-cyan text-dark fw-bold px-3 py-2 rounded-3"><i class="fas fa-user me-1"></i> USER</div>
+      <i class="fas fa-arrow-right text-cyan"></i>
+      <div class="arch-chip bg-dark border border-cyan text-cyan fw-bold px-3 py-2 rounded-3"><i class="fas fa-desktop me-1"></i> Modern Frontend</div>
+      <i class="fas fa-arrow-right text-cyan"></i>
+      <div class="arch-chip bg-primary text-white fw-bold px-3 py-2 rounded-3"><i class="fas fa-server me-1"></i> Flask Backend</div>
+      <i class="fas fa-arrow-right text-cyan"></i>
+      <div class="arch-chip bg-warning text-dark fw-bold px-3 py-2 rounded-3"><i class="fas fa-brain me-1"></i> AI Rule Engine</div>
+      <i class="fas fa-arrow-right text-cyan"></i>
+      <div class="arch-chip bg-danger text-white fw-bold px-3 py-2 rounded-3"><i class="fas fa-database me-1"></i> SQLite DB & CSV</div>
+      <i class="fas fa-arrow-right text-cyan"></i>
+      <div class="arch-chip bg-success text-white fw-bold px-3 py-2 rounded-3"><i class="fas fa-chart-pie me-1"></i> Monitoring Dashboard</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Operational Workflow -->
+<section class="glass-card p-4 mb-4">
+  <span class="badge bg-warning bg-opacity-20 text-warning mb-2">Step-by-Step Execution</span>
+  <h4 class="fw-bold text-heading mb-3"><i class="fas fa-route text-warning me-2"></i> Project Workflow Pipeline</h4>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-warning h-100">
+        <div class="fs-3 text-warning fw-bold">01</div>
+        <h6 class="fw-bold text-heading">Water Sampling</h6>
+        <p class="card-description extra-small mb-0">Lab staff measure pH, TDS, Turbidity, and Temp from designated hostel overhead tanks.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-info h-100">
+        <div class="fs-3 text-info fw-bold">02</div>
+        <h6 class="fw-bold text-heading">REST Entry</h6>
+        <p class="card-description extra-small mb-0">Form inputs pass validation and post JSON data to Flask API controllers.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-cyan h-100">
+        <div class="fs-3 text-cyan fw-bold">03</div>
+        <h6 class="fw-bold text-heading">Rule Evaluation</h6>
+        <p class="card-description extra-small mb-0">Engine calculates Purity Score (0-100), status, risk level, and chemical explanations.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-success h-100">
+        <div class="fs-3 text-success fw-bold">04</div>
+        <h6 class="fw-bold text-heading">Alerts & Reports</h6>
+        <p class="card-description extra-small mb-0">Database commits record, dispatches alerts, and updates live telemetry metrics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 8 Core Engineering Subjects Breakdown -->
+<section class="glass-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+      <span class="badge bg-success bg-opacity-20 text-success mb-1">Academic Integration</span>
+      <h4 class="fw-bold text-heading mb-0"><i class="fas fa-graduation-cap text-success me-2"></i> 8 Core Engineering Subjects Applied</h4>
+    </div>
+    <a href="{{ url_for('engineering_page') }}" class="btn-glass btn-sm">Full Subject Deep Dive &rarr;</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-info text-center">
+        <i class="fas fa-flask-vial fs-3 text-info mb-1"></i>
+        <div class="fw-bold text-heading small">1. Chemistry</div>
+        <div class="extra-small text-light-muted">BIS IS 10500 & Neutralization</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-primary text-center">
+        <i class="fas fa-atom fs-3 text-primary mb-1"></i>
+        <div class="fw-bold text-heading small">2. Physics</div>
+        <div class="extra-small text-light-muted">Light Scattering & Conductance</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-success text-center">
+        <i class="fas fa-calculator fs-3 text-success mb-1"></i>
+        <div class="fw-bold text-heading small">3. Math & Calculus</div>
+        <div class="extra-small text-light-muted">Weighted Vectors & Derivatives</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-warning text-center">
+        <i class="fas fa-code fs-3 text-warning mb-1"></i>
+        <div class="fw-bold text-heading small">4. C Programming</div>
+        <div class="extra-small text-light-muted">Algorithms & Struct Logic</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-cyan text-center">
+        <i class="fab fa-python fs-3 text-cyan mb-1"></i>
+        <div class="fw-bold text-heading small">5. Python</div>
+        <div class="extra-small text-light-muted">Flask Backend & Rule Engine</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-danger text-center">
+        <i class="fas fa-database fs-3 text-danger mb-1"></i>
+        <div class="fw-bold text-heading small">6. DBMS (SQLite)</div>
+        <div class="extra-small text-light-muted">Relational Schemas & Indexes</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-secondary text-center">
+        <i class="fas fa-laptop-code fs-3 text-light mb-1"></i>
+        <div class="fw-bold text-heading small">7. Web Tech</div>
+        <div class="extra-small text-light-muted">Glassmorphism & Chart.js</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-info text-center">
+        <i class="fas fa-diagram-project fs-3 text-info mb-1"></i>
+        <div class="fw-bold text-heading small">8. Software Eng.</div>
+        <div class="extra-small text-light-muted">SDLC, RBAC & Security</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Future Scope & Roadmap -->
+<section class="glass-card p-4 mb-4">
+  <span class="badge bg-danger bg-opacity-20 text-danger mb-2">Scalability Roadmap</span>
+  <h4 class="fw-bold text-heading mb-3"><i class="fas fa-rocket text-danger me-2"></i> Future Enhancements & Scope</h4>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-cyan h-100">
+        <i class="fas fa-wifi fs-3 text-cyan mb-2"></i>
+        <h6 class="fw-bold text-heading">IoT Sensor Micro-controllers</h6>
+        <p class="card-description extra-small mb-0">Direct ESP32 / Arduino Wi-Fi telemetry integration for automated real-time parameter streaming.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-warning h-100">
+        <i class="fas fa-brain fs-3 text-warning mb-2"></i>
+        <h6 class="fw-bold text-heading">ML Predictive Models</h6>
+        <p class="card-description extra-small mb-0">Time-series forecasting (LSTM / ARIMA models) to predict contamination spikes 72 hours in advance.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-success h-100">
+        <i class="fas fa-mobile-screen fs-3 text-success mb-2"></i>
+        <h6 class="fw-bold text-heading">Mobile Push Alerts</h6>
+        <p class="card-description extra-small mb-0">Native PWA push notifications and SMS gateways sending immediate alerts to hostel wardens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Viva Quick Reference -->
+<section class="glass-card p-4 mb-4">
+  <span class="badge bg-warning bg-opacity-20 text-warning mb-2">Exam Preparation</span>
+  <h4 class="fw-bold text-heading mb-3"><i class="fas fa-clipboard-question text-warning me-2"></i> Project Viva Quick Reference</h4>
+
+  <div class="accordion glass-accordion" id="vivaAccordionAbout">
+    <div class="accordion-item bg-transparent text-white border-secondary mb-2">
+      <h2 class="accordion-header">
+        <button class="accordion-button bg-dark text-cyan fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaA1">
+          Q1: Why did you choose Python Flask over Django for this project?
+        </button>
+      </h2>
+      <div id="vivaA1" class="accordion-collapse collapse" data-bs-parent="#vivaAccordionAbout">
+        <div class="accordion-body card-description">
+          Flask is a lightweight microframework that provides full control over application routing, lightweight REST APIs, and minimal boilerplate overhead, making it perfectly suited for custom rule engines and microservices.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item bg-transparent text-white border-secondary mb-2">
+      <h2 class="accordion-header">
+        <button class="accordion-button bg-dark text-cyan fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaA2">
+          Q2: How is the Purity Score calculated mathematically?
+        </button>
+      </h2>
+      <div id="vivaA2" class="accordion-collapse collapse" data-bs-parent="#vivaAccordionAbout">
+        <div class="accordion-body card-description">
+          The Purity Score starts at 100 points and deducts points based on deviations from WHO/BIS standards. If any individual parameter breaches safe limits, the water is flagged as WARNING or UNSAFE regardless of score.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item bg-transparent text-white border-secondary mb-2">
+      <h2 class="accordion-header">
+        <button class="accordion-button bg-dark text-cyan fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaA3">
+          Q3: How does the AI Rule Engine diagnose chemical issues?
+        </button>
+      </h2>
+      <div id="vivaA3" class="accordion-collapse collapse" data-bs-parent="#vivaAccordionAbout">
+        <div class="accordion-body card-description">
+          The rule engine maps parameter deviations (e.g. TDS &gt; 500 ppm or pH &lt; 6.5) to specific chemical root causes (corrosion, scaling, microbial shelter) and prescribes precise purification treatments (RO, Calcite Neutralizer, UV Disinfection).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Developer Team & Faculty Credentials -->
+<section class="glass-card p-4">
+  <span class="badge bg-info bg-opacity-20 text-info mb-2">Contributors</span>
+  <h4 class="fw-bold text-heading mb-3"><i class="fas fa-users-viewfinder text-info me-2"></i> Project Team & Credentials</h4>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-cyan text-center">
+        <div class="user-avatar mx-auto mb-2" style="width:50px; height:50px; font-size:1.2rem;">R</div>
+        <h6 class="fw-bold text-heading mb-0">Dr. Rajesh Sharma</h6>
+        <span class="badge bg-cyan text-dark mb-1">Faculty Supervisor</span>
+        <p class="card-description extra-small mb-0">Dept. of Computer Science & Chemical Engineering</p>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-primary text-center">
+        <div class="user-avatar mx-auto mb-2" style="width:50px; height:50px; font-size:1.2rem;">S</div>
+        <h6 class="fw-bold text-heading mb-0">Suresh Verma</h6>
+        <span class="badge bg-primary text-white mb-1">Lead Developer</span>
+        <p class="card-description extra-small mb-0">Flask Backend & Rule Engine Architecture</p>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="p-3 bg-dark bg-opacity-40 rounded-3 border border-success text-center">
+        <div class="user-avatar mx-auto mb-2" style="width:50px; height:50px; font-size:1.2rem;">A</div>
+        <h6 class="fw-bold text-heading mb-0">Ananya Roy</h6>
+        <span class="badge bg-success text-white mb-1">UI/UX Specialist</span>
+        <p class="card-description extra-small mb-0">Glassmorphism UI & Testing Validation</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

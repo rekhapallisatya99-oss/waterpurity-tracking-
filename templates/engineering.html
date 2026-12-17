@@ -1,0 +1,181 @@
+{% extends "layout.html" %}
+
+{% block title %}Engineering Concepts Behind This Project - Water Purity Tracker{% endblock %}
+
+{% block content %}
+<div class="page-header-block mb-4">
+  <div>
+    <h1 class="page-title text-gradient"><i class="fas fa-graduation-cap me-2 text-warning"></i> Engineering Concepts Behind This Project</h1>
+    <p class="page-subtitle">Detailed Academic & Interdisciplinary Subject Application Analysis for Viva Evaluation</p>
+  </div>
+</div>
+
+<div class="alert glass-card border-warning p-4 mb-4">
+  <div class="d-flex align-items-center gap-3">
+    <div class="fs-1 text-warning"><i class="fas fa-microscope"></i></div>
+    <div>
+      <h5 class="fw-bold text-heading mb-1">Interdisciplinary Engineering Synergy</h5>
+      <p class="card-description mb-0">This web application demonstrates how core engineering subjects converge to solve real-world municipal and institutional water safety challenges.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Subject 1: Engineering Chemistry -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-info">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-info bg-opacity-20 text-info fs-3 p-3 rounded-circle"><i class="fas fa-flask-vial"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">1. Engineering Chemistry</h4>
+          <span class="badge bg-info bg-opacity-20 text-info">Water Quality Standards & Treatment</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Parameters Evaluated:</strong> pH (Hydrogen ion concentration), TDS (Total Dissolved Solids), Turbidity (Nephelometric Turbidity Units), and Temperature.</li>
+        <li><strong>Drinking Water Standards:</strong> Enforces WHO and Indian Standard <strong>BIS IS 10500</strong> acceptable thresholds (pH 6.5–8.5, TDS &lt; 500 ppm, Turbidity &lt; 5.0 NTU).</li>
+        <li><strong>Chemical Reactions & Treatment:</strong>
+          <ul>
+            <li><em>Acid Neutralization:</em> Calcite ($CaCO_3$) and Soda Ash ($Na_2CO_3$) dosing for acidic water ($pH &lt; 6.5$).</li>
+            <li><em>Reverse Osmosis (RO):</em> Semi-permeable membrane pressure separation for elevated TDS ($&gt; 500$ ppm).</li>
+            <li><em>Chlorination & UV Disinfection:</em> Chlorine speciation into hypochlorous acid ($HOCl$) and 254 nm UV germicidal radiation.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 2: Physics -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-primary">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-primary bg-opacity-20 text-primary fs-3 p-3 rounded-circle"><i class="fas fa-atom"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">2. Physics</h4>
+          <span class="badge bg-primary bg-opacity-20 text-primary">Optics, Conductance & Sensors</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Nephelometric Light Scattering:</strong> Turbidity measurements rely on Rayleigh and Mie scattering of light at 90° relative to an incident light beam through micro-particles.</li>
+        <li><strong>Electrical Conductivity ($\sigma$):</strong> TDS estimation is based on ion mobility where Electrical Conductivity is proportional to ion concentration ($\sigma = k \times TDS$).</li>
+        <li><strong>Electrochemical Potential:</strong> pH measurement applies Nernst Equation ($E = E_0 + \frac{RT}{nF} \ln a_{H^+}$) across glass membrane electrodes.</li>
+        <li><strong>Thermodynamics:</strong> Thermal dissipation kinetics in rooftop storage tanks affecting dissolved oxygen saturation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 3: Linear Algebra & Calculus -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-success">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-success bg-opacity-20 text-success fs-3 p-3 rounded-circle"><i class="fas fa-calculator"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">3. Linear Algebra & Calculus</h4>
+          <span class="badge bg-success bg-opacity-20 text-success">Mathematical Models & Scoring</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Weighted Vector Transformation:</strong> Purity Score calculation uses a weighted linear combination model $S = \sum_{i=1}^{n} w_i f(x_i)$, where weights $w = [0.30, 0.30, 0.25, 0.15]^T$.</li>
+        <li><strong>Data Normalization:</strong> Normalizes raw heterogeneous sensor units (ppm, NTU, °C, pH) onto a unit scale $[0, 100]$.</li>
+        <li><strong>Differential Contamination Kinetics:</strong> Predicts contamination rate $\frac{dC}{dt}$ and moving average trend derivatives for maintenance forecasting.</li>
+        <li><strong>Statistical Distribution:</strong> Computes mean, variance, and standard deviation across hostel block water tanks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 4: C Programming -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-warning">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-warning bg-opacity-20 text-warning fs-3 p-3 rounded-circle"><i class="fas fa-code"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">4. C Programming</h4>
+          <span class="badge bg-warning bg-opacity-20 text-warning">Algorithmic Design & Logic</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Algorithmic Efficiency:</strong> In-memory array filtering and sorting designed with $O(N \log N)$ complexity inspired by C standard library `qsort`.</li>
+        <li><strong>Control Flow Logic:</strong> Multi-branch `if-else` condition trees used in the AI Rule Engine mimic embedded C micro-controller logic.</li>
+        <li><strong>Data Structures:</strong> Struct-like data abstraction models used to represent parameter objects and boundary records.</li>
+        <li><strong>Memory Safety & Validation:</strong> Edge-case boundary checks preventing numerical overflow and zero-division errors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 5: Python Programming -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-cyan">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-cyan bg-opacity-20 text-cyan fs-3 p-3 rounded-circle"><i class="fab fa-python"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">5. Python Programming</h4>
+          <span class="badge bg-cyan bg-opacity-20 text-cyan">Flask Backend & Rule Engine</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Flask Microframework:</strong> Lightweight REST API routing server (`app.py`) managing HTTP methods (GET, POST).</li>
+        <li><strong>Object-Oriented Design:</strong> Modular `WaterRuleEngine` class encapsulated in `rules.py`.</li>
+        <li><strong>CSV & File I/O:</strong> Built-in `csv` module operations for thread-safe read/write operations to `water_readings.csv`.</li>
+        <li><strong>Dynamic Aggregation:</strong> Python list comprehensions and dictionary mappings for rapid analytical report generation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 6: Database Management (DBMS) -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-danger">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-danger bg-opacity-20 text-danger fs-3 p-3 rounded-circle"><i class="fas fa-database"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">6. Database Management (DBMS)</h4>
+          <span class="badge bg-danger bg-opacity-20 text-danger">SQLite Relational Persistence</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Relational Schema:</strong> Structured SQLite database (`water_purity.db`) storing `users`, `water_tests`, `alerts`, `settings`, and `feedback`.</li>
+        <li><strong>ACID Compliance:</strong> Guarantees Atomicity, Consistency, Isolation, and Durability during concurrent transaction commits.</li>
+        <li><strong>Index Optimization:</strong> Utilizes B-Tree indexes (`idx_tests_block`, `idx_tests_date`) for fast filtering.</li>
+        <li><strong>Parameterized SQL:</strong> Uses parameterized queries (`?`) to completely eliminate SQL Injection vulnerabilities.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 7: Web Technologies -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-secondary">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-secondary bg-opacity-20 text-light fs-3 p-3 rounded-circle"><i class="fas fa-laptop-code"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">7. Web Technologies</h4>
+          <span class="badge bg-secondary bg-opacity-20 text-light">Frontend Glassmorphism & UI</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>HTML5 Semantic Structure:</strong> Accessible markup with proper ARIA attributes, forms, and tables.</li>
+        <li><strong>CSS3 Glassmorphism:</strong> Premium UI featuring `backdrop-filter: blur(18px)`, translucent linear gradients, and CSS custom variables for Light/Dark themes.</li>
+        <li><strong>JavaScript ES6 & AJAX:</strong> Dynamic DOM updates, asynchronous `fetch()` API calls, and local storage state persistence.</li>
+        <li><strong>Data Visualization:</strong> Chart.js canvas graphics for multi-axis trend lines, pie charts, and parameter comparison bars.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Subject 8: Software Engineering -->
+  <div class="col-12 col-md-6">
+    <div class="glass-card h-100 p-4 border-top border-4 border-info">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="icon-circle bg-info bg-opacity-20 text-info fs-3 p-3 rounded-circle"><i class="fas fa-diagram-project"></i></div>
+        <div>
+          <h4 class="fw-bold text-heading mb-0">8. Software Engineering</h4>
+          <span class="badge bg-info bg-opacity-20 text-info">SDLC & System Architecture</span>
+        </div>
+      </div>
+      <ul class="text-light-muted lh-lg mb-0 ps-3">
+        <li><strong>Requirement Engineering:</strong> Formulated functional (scoring, alerts, reports) and non-functional (responsiveness, latency &lt; 100ms, UI elegance) requirements.</li>
+        <li><strong>Modular Architecture:</strong> Multi-tiered separation of concerns (Frontend View $\rightarrow$ REST Controllers $\rightarrow$ Domain Logic $\rightarrow$ Persistence).</li>
+        <li><strong>Role-Based Access Control (RBAC):</strong> Security permissions for Admin, Lab Staff, and Viewers.</li>
+        <li><strong>Software Quality Assurance:</strong> Rigorous validation against edge cases and invalid parameters.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

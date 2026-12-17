@@ -1,0 +1,8 @@
+Water Purity Tracker - Audit Report
+Report Title,Weekly Water Quality Compliance Report (Past 7 Days)
+Generated On,2026-08-02 14:24:30
+Total Tests,1
+Compliance Rate,0.0%
+
+Date,Time,Hostel Block,Tank,Collector,pH,TDS (ppm),Temp (°C),Turbidity (NTU),Purity Score,Status,Recommendation
+2026-07-26,10:30,Block C - Girls,Overhead Tank 1,Jahanvi ,4.3,34.0,15.9,2.1,56,UNSAFE,Neutralization Filter
